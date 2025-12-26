@@ -1,0 +1,88 @@
+# Project Context
+This is a macOS menu bar (status bar) application built with Electron.
+The app is a lightweight focus / productivity widget that lives in the
+menu bar and opens a small popup window when clicked.
+
+The application should behave like a native macOS menu bar utility,
+not like a traditional desktop app.
+
+# Tech Stack
+- Electron (main process) (possibility for migration to Tauri in the future)
+- React + TypeScript (renderer)
+- Vite for frontend bundling
+- IPC for communication between main and renderer
+- No Node.js access in the renderer
+
+# Electron Architecture Rules
+- Use a single BrowserWindow for the popup
+- The window must be frameless and hidden by default
+- The app should start minimized to the menu bar
+- No Dock icon unless explicitly required
+- Avoid multiple renderer windows unless absolutely necessary
+
+# Menu Bar / Tray Rules
+- Use macOS Tray (status bar), not a traditional menu
+- Menu bar icon must be a template icon (monochrome)
+- Do not render text or UI inside the menu bar icon
+- Progress or state must be represented by changing the tray icon image
+- Tray icon updates should be infrequent (no high-frequency animation)
+
+# UI / UX Rules
+- Popup window should be small, focused, and distraction-free
+- The popup must auto-close when it loses focus
+- No complex navigation or multi-page flows
+- All animations should be subtle and optional
+- UI should prioritize clarity over visual flair
+
+# macOS Conventions
+- Respect system light/dark mode automatically
+- Avoid custom window chrome
+- Use native notifications instead of custom ones
+- Follow macOS spacing and interaction patterns
+
+# Performance Rules
+- Keep background work minimal
+- Timers should run at low frequency (e.g. 1s intervals)
+- Avoid unnecessary re-renders in React
+- Avoid heavy animations or continuous loops
+- Minimize memory usage where possible
+
+# Security Rules
+- Disable nodeIntegration in renderer
+- Enable contextIsolation
+- All OS access must go through preload + IPC
+- Do not expose Electron or Node APIs directly to React
+- Whitelist IPC channels explicitly
+
+# State & Data
+- Keep state local when possible
+- Persist user settings using local storage or filesystem via IPC
+- Do not introduce global state libraries unless clearly needed
+
+# Code Style
+- Prefer simple, explicit logic over abstractions
+- Use functional React components and hooks
+- Separate business logic from UI components
+- Avoid premature optimization
+- Keep files small and focused
+
+# Development Philosophy
+- Optimize for a fast, working MVP
+- Prefer pragmatic solutions over idealized architecture
+- Make trade-offs explicit
+- Avoid overengineering
+- Treat Electron as a shell, not the core of the app
+
+# What NOT to Do
+- Do not treat this as a full desktop application
+- Do not add unnecessary windows or background processes
+- Do not suggest mobile-first patterns
+- Do not introduce heavy UI frameworks
+- Do not ignore macOS-specific UX conventions
+
+# Assistant Behavior
+- Prefer Electron-native solutions
+- Prefer macOS-specific APIs when relevant
+- Provide concrete, production-ready code examples
+- Explain trade-offs clearly
+- Avoid theoretical or abstract answers
