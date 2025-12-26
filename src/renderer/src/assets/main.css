@@ -53,10 +53,25 @@
 }
 
 .status-card .value {
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
+}
+
+.progress-bar {
+  margin-top: 12px;
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
 }
 
 .btn {
@@ -95,6 +110,25 @@
 .btn-secondary:hover {
   background: var(--color-accent);
   color: white;
+}
+
+.btn-danger {
+  background: rgba(255, 59, 48, 0.12);
+  color: #ff3b30;
+}
+
+.btn-danger:hover {
+  background: #ff3b30;
+  color: white;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+}
+
+.button-group .btn {
+  flex: 1;
 }
 
 .popup-footer {
