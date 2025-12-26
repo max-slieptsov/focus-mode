@@ -1,34 +1,49 @@
-import Versions from './components/Versions'
-import electronLogo from './assets/electron.svg'
+import { useState } from 'react'
 
 function App(): React.JSX.Element {
-  const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
+  const [isFocusing, setIsFocusing] = useState(false)
+  const [timeRemaining, setTimeRemaining] = useState('25:00')
+
+  const handleStartFocus = (): void => {
+    setIsFocusing(true)
+    // TODO: Implement timer logic
+  }
+
+  const handleStopFocus = (): void => {
+    setIsFocusing(false)
+    setTimeRemaining('25:00')
+  }
 
   return (
-    <>
-      <img alt="logo" className="logo" src={electronLogo} />
-      <div className="creator">Powered by electron-vite</div>
-      <div className="text">
-        Build an Electron app with <span className="react">React</span>
-        &nbsp;and <span className="ts">TypeScript</span>
-      </div>
-      <p className="tip">
-        Please try pressing <code>F12</code> to open the devTool
-      </p>
-      <div className="actions">
-        <div className="action">
-          <a href="https://electron-vite.org/" target="_blank" rel="noreferrer">
-            Documentation
-          </a>
+    <div className="popup-container">
+      <header className="popup-header">
+        <h1>Focus Mode</h1>
+        <p>{isFocusing ? 'Stay focused!' : 'Ready to concentrate?'}</p>
+      </header>
+
+      <main className="popup-content">
+        <div className="status-card">
+          <div className="label">Time Remaining</div>
+          <div className="value">{timeRemaining}</div>
         </div>
-        <div className="action">
-          <a target="_blank" rel="noreferrer" onClick={ipcHandle}>
-            Send IPC
-          </a>
-        </div>
-      </div>
-      <Versions></Versions>
-    </>
+
+        {!isFocusing ? (
+          <button className="btn btn-primary" onClick={handleStartFocus}>
+            Start Focus Session
+          </button>
+        ) : (
+          <button className="btn btn-secondary" onClick={handleStopFocus}>
+            End Session
+          </button>
+        )}
+      </main>
+
+      <footer className="popup-footer">
+        <span className="footer-hint">
+          Press <kbd>⌘</kbd> + <kbd>Q</kbd> to quit
+        </span>
+      </footer>
+    </div>
   )
 }
 
