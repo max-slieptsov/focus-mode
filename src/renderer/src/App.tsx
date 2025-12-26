@@ -29,7 +29,7 @@ function App(): React.JSX.Element {
           clearTimer()
           setIsFocusing(false)
           setIsPaused(false)
-          // TODO: Send notification via IPC
+          window.api.clearTrayTimer()
           return FOCUS_DURATION
         }
         return prev - 1
@@ -59,10 +59,20 @@ function App(): React.JSX.Element {
     setIsFocusing(false)
     setIsPaused(false)
     setSecondsLeft(FOCUS_DURATION)
+    window.api.clearTrayTimer()
   }
 
   useEffect(() => {
-    return () => clearTimer()
+    if (isFocusing) {
+      window.api.updateTrayTimer(formatTime(secondsLeft))
+    }
+  }, [secondsLeft, isFocusing])
+
+  useEffect(() => {
+    return () => {
+      clearTimer()
+      window.api.clearTrayTimer()
+    }
   }, [clearTimer])
 
   const progress = ((FOCUS_DURATION - secondsLeft) / FOCUS_DURATION) * 100

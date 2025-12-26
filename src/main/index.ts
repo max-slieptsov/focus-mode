@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Tray, nativeImage, screen } from 'electron'
+import { app, BrowserWindow, Tray, nativeImage, screen, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 
@@ -6,6 +6,11 @@ let tray: Tray | null = null
 let popupWindow: BrowserWindow | null = null
 
 const TRAY_ICON_PATH = join(__dirname, '../../resources/trayIconTemplate.png')
+
+function updateTrayTitle(title: string): void {
+  if (!tray) return
+  tray.setTitle(title)
+}
 
 function createPopupWindow(): BrowserWindow {
   const window = new BrowserWindow({
@@ -99,6 +104,14 @@ app.whenReady().then(() => {
 
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
+  })
+
+  ipcMain.on('timer:update', (_event, timeString: string) => {
+    updateTrayTitle(timeString)
+  })
+
+  ipcMain.on('timer:clear', () => {
+    updateTrayTitle('')
   })
 
   createTray()
