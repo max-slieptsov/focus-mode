@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
-import { formatTime } from '../utils/time'
+import { formatTimeCompact } from '../utils/time'
 
 interface UseTimerOptions {
   initialMinutes: number
@@ -99,14 +99,12 @@ export function useTimer({ initialMinutes }: UseTimerOptions): UseTimerReturn {
     window.api.clearTrayTimer()
   }, [clearTimer, selectedDuration])
 
-  // Update tray timer
   useEffect(() => {
     if (isFocusing) {
-      window.api.updateTrayTimer(formatTime(secondsLeft))
+      window.api.updateTrayTimer(formatTimeCompact(secondsLeft))
     }
   }, [secondsLeft, isFocusing])
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       clearTimer()

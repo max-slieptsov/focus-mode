@@ -1,5 +1,32 @@
 export function formatTime(seconds: number): string {
-  const mins = Math.floor(seconds / 60)
+  const hours = Math.floor(seconds / 3600)
+  const mins = Math.floor((seconds % 3600) / 60)
   const secs = seconds % 60
+
+  if (hours > 0) {
+    return `${hours}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+  }
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+}
+
+export function formatTimeCompact(seconds: number): string {
+  const hours = Math.floor(seconds / 3600)
+  const mins = Math.floor((seconds % 3600) / 60)
+  const secs = seconds % 60
+
+  if (hours > 0) {
+    if (mins > 0) {
+      return `${hours}h ${mins}m`
+    }
+    return `${hours}h`
+  }
+
+  if (mins > 0) {
+    if (secs > 0 && mins < 5) {
+      return `${mins}m ${secs}s`
+    }
+    return `${mins}m`
+  }
+
+  return `${secs}s`
 }
